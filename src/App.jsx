@@ -607,8 +607,7 @@ const Footer = () => {
             </SmoothLink>
             <div className="flex flex-wrap gap-4 mt-2 text-gray-500 font-mono text-sm tracking-widest uppercase">
                <span>Maharastra, India</span>
-               <span className="hidden sm:inline">•</span>
-               <span>+91 7249805342</span>
+               
             </div>
           </div>
         </Reveal>
