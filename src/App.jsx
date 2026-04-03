@@ -59,7 +59,6 @@ const useHackerText = (originalText) => {
   return { text, trigger };
 };
 
-// Immediate render, CSS-only fade in. No scroll listeners.
 const Reveal = ({ children, delay = 0, className = "", direction = "up" }) => {
   const [isVisible, setIsVisible] = useState(false);
 
@@ -95,12 +94,11 @@ const PremiumCard = ({ children, className = "", isFeatured = false }) => {
     <div
       className={`group relative h-full rounded-3xl p-[1px] overflow-hidden transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_10px_40px_-10px_rgba(6,182,212,0.3)] ${className}`}
     >
-      {/* Hardware-Accelerated Rotating Laser Border */}
       <div className="absolute inset-[-100%] animate-[spin_4s_linear_infinite] opacity-0 group-hover:opacity-100 transition-opacity duration-500 will-change-transform"
            style={{ background: isFeatured ? 'conic-gradient(from 0deg, transparent 70%, #06b6d4 85%, #d946ef 100%)' : 'conic-gradient(from 0deg, transparent 70%, rgba(255,255,255,0.1) 85%, rgba(255,255,255,0.4) 100%)' }} />
       
-      <div className="relative z-10 h-full rounded-[23px] bg-[#0a0a0a] flex flex-col overflow-hidden">
-        {/* Subtle built-in CSS glow */}
+      {/* Inline styles added to prevent white backgrounds if Tailwind fails */}
+      <div className="relative z-10 h-full rounded-[23px] bg-[#0a0a0a] flex flex-col overflow-hidden" style={{ backgroundColor: '#0a0a0a' }}>
         <div className="absolute inset-0 bg-gradient-to-br from-white/[0.04] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
         
         {isFeatured && (
@@ -129,10 +127,9 @@ const SmoothLink = ({ children, href }) => {
 const TechTicker = () => {
   const tech = ["PyTorch", "TensorFlow", "Transformers", "Geometric DL", "LLMs", "Multi-Agent Systems", "RAG", "Python", "GNNs", "Computer Vision"];
   return (
-    <div className="relative w-full overflow-hidden bg-[#020202] border-y border-white/5 py-8 z-20 flex items-center">
+    <div className="relative w-full overflow-hidden bg-[#020202] border-y border-white/5 py-8 z-20 flex items-center" style={{ backgroundColor: '#020202' }}>
       <div className="absolute inset-0 bg-gradient-to-r from-[#030303] via-transparent to-[#030303] z-10 pointer-events-none" />
       <div className="flex whitespace-nowrap animate-marquee w-max">
-        {/* Duplicated for seamless infinite loop */}
         {[...tech, ...tech].map((t, i) => (
           <span key={i} className="mx-8 text-2xl md:text-4xl font-black text-white/5 uppercase tracking-[0.2em] hover:text-cyan-500/40 transition-colors duration-300 cursor-default">
             {t}
@@ -187,7 +184,8 @@ const Preloader = ({ onComplete }) => {
   }, [onComplete]); 
 
   return (
-    <div className={`fixed inset-0 z-[100] bg-[#020202] flex flex-col justify-center p-10 font-mono text-cyan-500 transition-opacity duration-500 ${isFading ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}>
+    // Inline background color fallback
+    <div className={`fixed inset-0 z-[100] bg-[#020202] flex flex-col justify-center p-10 font-mono text-cyan-500 transition-opacity duration-500 ${isFading ? 'opacity-0 pointer-events-none' : 'opacity-100'}`} style={{ backgroundColor: '#020202' }}>
       <div className="max-w-3xl mx-auto w-full">
         <div className="whitespace-pre-wrap text-sm md:text-base leading-relaxed">
           {text}
@@ -214,7 +212,7 @@ const Navbar = () => {
         <SmoothLink href="mailto:waingadeatharvk@gmail.com">
           <div className="relative inline-flex h-12 overflow-hidden rounded-full p-[1px] focus:outline-none group">
             <span className="absolute inset-[-1000%] animate-[spin_3s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#06b6d4_0%,#d946ef_50%,#06b6d4_100%)] opacity-50 group-hover:opacity-100 transition-opacity duration-500" />
-            <span className="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-[#050505] px-8 py-1 text-xs font-bold uppercase tracking-widest text-white transition-all duration-300 hover:bg-transparent">
+            <span className="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-[#050505] px-8 py-1 text-xs font-bold uppercase tracking-widest text-white transition-all duration-300 hover:bg-transparent" style={{ backgroundColor: '#050505' }}>
               Initialize Contact
             </span>
           </div>
@@ -230,9 +228,8 @@ const Hero = () => {
   useEffect(() => { triggerTitle(); }, [triggerTitle]);
 
   return (
-    <section id="home" className="min-h-screen flex flex-col justify-center relative px-6 pt-20 overflow-hidden bg-[#030303]">
+    <section id="home" className="min-h-screen flex flex-col justify-center relative px-6 pt-20 overflow-hidden bg-[#030303]" style={{ backgroundColor: '#030303' }}>
       
-      {/* 3D Cyber Grid Floor (Hardware Accelerated CSS) */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none mask-bottom z-0">
         <div className="cyber-grid opacity-40"></div>
       </div>
@@ -452,7 +449,7 @@ const Projects = () => {
                 {proj.metrics && (
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
                     {proj.metrics.map((metric, i) => (
-                      <div key={i} className="border border-white/10 bg-[#111] rounded-xl p-5">
+                      <div key={i} className="border border-white/10 bg-[#111] rounded-xl p-5" style={{ backgroundColor: '#111' }}>
                         <div className="text-[10px] font-mono text-gray-500 mb-2 uppercase tracking-widest">{metric.label}</div>
                         <div className="text-sm font-bold text-white tracking-wide">{metric.val}</div>
                       </div>
@@ -478,7 +475,7 @@ const Projects = () => {
 
 const Skills = () => {
   return (
-    <section id="skills" className="py-40 px-6 relative z-10 bg-[#050505] border-y border-white/5">
+    <section id="skills" className="py-40 px-6 relative z-10 bg-[#050505] border-y border-white/5" style={{ backgroundColor: '#050505' }}>
       <div className="max-w-7xl mx-auto">
         <Reveal delay={900}>
           <h2 className="text-5xl md:text-8xl font-black text-white mb-24 tracking-tighter text-center uppercase">
@@ -590,7 +587,7 @@ const Education = () => {
 
 const Footer = () => {
   return (
-    <footer className="py-20 px-6 relative z-10 bg-[#010101] border-t border-white/5">
+    <footer className="py-20 px-6 relative z-10 bg-[#010101] border-t border-white/5" style={{ backgroundColor: '#010101' }}>
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-end gap-12">
         <Reveal delay={1400}>
           <div>
@@ -610,7 +607,8 @@ const Footer = () => {
             </SmoothLink>
             <div className="flex flex-wrap gap-4 mt-2 text-gray-500 font-mono text-sm tracking-widest uppercase">
                <span>Maharastra, India</span>
-                <span>© 2026 All rights reserved</span> 
+               <span className="hidden sm:inline">•</span>
+               <span>+91 7249805342</span>
             </div>
           </div>
         </Reveal>
@@ -627,7 +625,8 @@ export default function App() {
   const [booted, setBooted] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[#030303] text-gray-100 font-sans overflow-x-hidden selection:bg-cyan-500/30 selection:text-cyan-100">
+    // Added solid inline background color fallback just in case Tailwind 404s
+    <div className="min-h-screen bg-[#030303] text-gray-100 font-sans overflow-x-hidden selection:bg-cyan-500/30 selection:text-cyan-100" style={{ backgroundColor: '#030303', color: '#f3f4f6', minHeight: '100vh' }}>
       
       <style>{`
         /* Smooth scrolling natively handled by browser */
